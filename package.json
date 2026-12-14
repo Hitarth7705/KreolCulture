@@ -1,0 +1,20 @@
+{
+  "name": "kreolculture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KreolCulture MERN Stack Platform",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n API,PUBLIC,USER,ADMIN -c yellow,green,blue,magenta \"npm run dev --prefix dev-backend\" \"npm run dev --prefix web/public-website\" \"npm run dev --prefix web/user-panel\" \"npm run dev --prefix web/web-admin\"",
+    "dev:backend": "npm run dev --prefix dev-backend",
+    "dev:public": "npm run dev --prefix web/public-website",
+    "dev:user": "npm run dev --prefix web/user-panel",
+    "dev:admin": "npm run dev --prefix web/web-admin",
+    "seed": "npm run seed --prefix dev-backend",
+    "install:all": "npm install --prefix dev-backend && npm install --prefix web/public-website && npm install --prefix web/user-panel && npm install --prefix web/web-admin",
+    "build": "npm run build --prefix web/public-website && npm run build --prefix web/user-panel && npm run build --prefix web/web-admin",
+    "test:api": "npm run test:api --prefix dev-backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

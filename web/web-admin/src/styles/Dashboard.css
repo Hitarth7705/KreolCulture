@@ -1,0 +1,509 @@
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* ========================================
+   WELCOME BANNER
+======================================== */
+
+.admin-welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  min-height: 260px;
+  padding: 38px;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    120deg,
+    #103a2d,
+    #28634b
+  );
+
+  box-shadow: var(--shadow-md);
+}
+
+.admin-welcome-content {
+  position: relative;
+  z-index: 2;
+}
+
+.admin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 15px;
+  color: var(--secondary);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.admin-welcome h2 {
+  max-width: 650px;
+  margin-bottom: 15px;
+
+  color: #f8f4ea;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(27px, 3vw, 43px);
+}
+
+.admin-welcome p {
+  max-width: 550px;
+  color: #d0dfd4;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.admin-gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 22px;
+  padding: 12px 20px;
+
+  border-radius: 8px;
+  background: var(--secondary);
+  color: var(--primary-dark);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: all 0.25s ease;
+}
+
+.admin-gold-button:hover {
+  background: #f1c36e;
+  transform: translateY(-3px);
+}
+
+.admin-welcome-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 190px;
+  height: 190px;
+  color: var(--secondary);
+}
+
+.admin-welcome-art > svg {
+  animation: admin-float 5s ease-in-out infinite;
+}
+
+.admin-art-ring {
+  position: absolute;
+  inset: 0;
+
+  border: 1px dashed rgba(230,172,69,0.5);
+  border-radius: 50%;
+
+  animation: admin-spin 45s linear infinite;
+}
+
+@keyframes admin-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes admin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.admin-spinner {
+  animation: admin-spin 1s linear infinite;
+}
+
+/* ========================================
+   PREVIEW NOTICE
+======================================== */
+
+.admin-preview-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 17px;
+
+  border: 1px solid #e4d5b3;
+  border-radius: 8px;
+  background: #f5ead1;
+  color: #705822;
+
+  font-size: 12px;
+}
+
+.admin-preview-notice svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   STATISTICS
+======================================== */
+
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 23px;
+
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--white);
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.admin-stat-card:hover {
+  border-color: #b7c5b8;
+  box-shadow: var(--shadow-md);
+}
+
+.admin-stat-icon {
+  display: grid;
+  place-items: center;
+
+  width: 49px;
+  height: 49px;
+
+  margin-bottom: 10px;
+  border-radius: 11px;
+  color: var(--primary);
+}
+
+.admin-stat-title {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-stat-value {
+  color: var(--primary);
+  font-size: 35px;
+  line-height: 1.2;
+}
+
+.admin-stat-card p {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* ========================================
+   PANELS
+======================================== */
+
+.admin-panel {
+  padding: 26px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 23px;
+}
+
+.admin-panel-heading h2 {
+  color: var(--primary);
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.admin-panel-heading p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.admin-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-text-link:hover {
+  text-decoration: underline;
+}
+
+.admin-icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 37px;
+  height: 37px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--primary);
+
+  transition: all 0.2s ease;
+}
+
+.admin-icon-button:hover:not(:disabled) {
+  background: #e8eee6;
+  border-color: var(--primary);
+}
+
+/* ========================================
+   RECENT STORIES
+======================================== */
+
+.admin-recent-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-recent-story {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 17px 0;
+  border-top: 1px solid var(--border);
+}
+
+.admin-story-thumbnail {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  width: 55px;
+  height: 55px;
+
+  border-radius: 9px;
+  background: #dce8d8;
+  color: var(--primary);
+}
+
+.admin-story-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-recent-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-recent-info h3 {
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.admin-recent-info p {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.admin-published-status {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+  background: #e4efe3;
+  color: #28634b;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ========================================
+   REUSABLE STATES
+======================================== */
+
+.admin-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  min-height: 220px;
+  padding: 30px;
+
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+.admin-state > svg {
+  color: var(--primary);
+}
+
+.admin-state-error > svg {
+  color: var(--accent);
+}
+
+.admin-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 18px;
+
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: background 0.2s ease;
+}
+
+.admin-primary-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+/* ========================================
+   PLACEHOLDER AND ACCESS STATES
+======================================== */
+
+.admin-coming-soon,
+.admin-access-blocked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  min-height: 65vh;
+  padding: 35px;
+
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--white);
+
+  text-align: center;
+}
+
+.admin-access-blocked {
+  min-height: 100vh;
+  border: none;
+  border-radius: 0;
+}
+
+.admin-coming-soon > svg,
+.admin-access-blocked > svg {
+  color: var(--accent);
+}
+
+.admin-coming-soon h2,
+.admin-access-blocked h2 {
+  color: var(--primary);
+  font-size: 30px;
+}
+
+.admin-coming-soon p,
+.admin-access-blocked p {
+  max-width: 500px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+  .admin-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-welcome {
+    padding: 28px;
+  }
+
+  .admin-welcome-art {
+    display: none;
+  }
+
+  .admin-panel {
+    padding: 20px;
+  }
+
+  .admin-panel-heading {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-welcome {
+    padding: 23px;
+  }
+
+  .admin-recent-story {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .admin-recent-info {
+    flex-basis: calc(100% - 65px);
+  }
+}

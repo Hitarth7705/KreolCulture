@@ -1,0 +1,165 @@
+/* ========================================
+   LOGIN REQUIRED & ACCESS DENIED
+======================================== */
+
+.login-required {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 65vh;
+  padding: 50px 25px;
+  background: #ffffff;
+  border: 1px solid #e2e5dc;
+  border-radius: 18px;
+  text-align: center;
+}
+
+/* Icon */
+
+.login-required-icon {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 25px;
+  border-radius: 50%;
+  background: #e5eee1;
+  color: #174d3b;
+  animation: login-icon-float 4s ease-in-out infinite;
+}
+
+.access-denied-icon {
+  background: #f5e1d9;
+  color: #c65d3b;
+}
+
+/* Typography */
+
+.login-required-label {
+  margin-bottom: 12px;
+  color: #c65d3b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.login-required h2 {
+  margin-bottom: 15px;
+  color: #174d3b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(26px, 4vw, 38px);
+}
+
+.login-required p {
+  max-width: 450px;
+  margin-bottom: 28px;
+  color: #70796e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Action Buttons */
+
+.login-required-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.login-required-primary,
+.login-required-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 1px solid #174d3b;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.login-required-primary {
+  background: #174d3b;
+  color: #ffffff;
+}
+
+.login-required-secondary {
+  background: transparent;
+  color: #174d3b;
+}
+
+.login-required-primary:hover {
+  background: #103a2d;
+  transform: translateY(-3px);
+}
+
+.login-required-secondary:hover {
+  background: #edf2eb;
+  transform: translateY(-3px);
+}
+
+/* Back Link */
+
+.login-required-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: #70796e;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.login-required-back:hover {
+  color: #174d3b;
+}
+
+/* Animation */
+
+@keyframes login-icon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Responsive Design */
+
+@media (max-width: 480px) {
+  .login-required {
+    padding: 35px 18px;
+  }
+
+  .login-required-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .login-required-primary,
+  .login-required-secondary {
+    width: 100%;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .login-required-icon {
+    animation: none;
+  }
+
+  .login-required-primary,
+  .login-required-secondary {
+    transition: none;
+  }
+}

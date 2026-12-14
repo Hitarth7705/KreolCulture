@@ -1,0 +1,57 @@
+.share-story {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 25px 0;
+}
+
+.share-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary, #174d3b);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.share-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dedfd7;
+  border-radius: 50%;
+  background: transparent;
+  color: #174d3b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.share-button:hover,
+.share-button.copied {
+  background: #174d3b;
+  border-color: #174d3b;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.share-message {
+  font-size: 12px;
+  color: #174d3b;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .share-story {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
